@@ -1,6 +1,6 @@
-const CACHE='yueru-studio-v40',root=self.registration.scope;
+const CACHE='yueru-studio-v44',root=self.registration.scope;
 const assets='https://crystalll0.github.io/digital-playground/studio/';
-const core=['./','./index.html','./app.webmanifest?v=40','./crystal-resume.jpg',...['studio.css?v=40','data.js?v=40','studio.js?v=40','assets/bloom.jpg?v=40','assets/dm.ttf','assets/anton.ttf','assets/signature.svg','assets/signature-32.png','assets/signature-192.png','assets/signature-512.png'].map(s=>assets+s)];
+const core=['./','./index.html','./app.webmanifest?v=44','./crystal-resume.jpg',...['studio.css?v=44','data.js?v=44','studio.js?v=44','assets/cyr-16.png','assets/dm.ttf','assets/anton.ttf','assets/cyr.svg','assets/cyr-32.png','assets/cyr-192.png','assets/cyr-512.png'].map(s=>assets+s)];
 const fresh=new Set(core.slice(2).map(s=>new URL(s,root).href));
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
