@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yueru (Crystal) Chen — Portfolio</title>
+<style>
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#110f1a;color:#fffaf0;font:600 1rem system-ui,sans-serif}
+main{max-width:86vw}h1{font-size:clamp(2rem,6vw,6rem);letter-spacing:-.045em;line-height:1.1;margin:.5em 0}
+a{display:inline-block;padding:.8em 1.4em;border-radius:3em;color:#110f1a;background:#dcff46;text-decoration:none}
+small{color:#80e6d7;letter-spacing:.08em}
+</style>
+<main><small>YUERU CHEN / 陳玥如</small><h1>Screen &amp; Play</h1><a href="/">Portfolio · 作品集 ↗</a></main>
+<script>
+const links=new Map([
+ ['interactive','playground'],['about','about'],
+ ['yellowjackets','work/yellowjackets'],['levelup','work/level-up'],
+ ['mao-ge-ping','work/mao-ge-ping'],['nowyouseeme','work/now-you-see-me']
+]);
+const root=location.hostname==='crystalll0.github.io'?'/studio/':'/';
+const path=location.pathname.slice(root.length).replace(/\/$/,'').toLowerCase();
+const lang=new URLSearchParams(location.search).get('lang');
+const home=root+(['en','zh','zh-Hant'].includes(lang)?'?lang='+lang:'');
+document.querySelector('a').href=home+'#home';
+if(path==='about'&&window.self!==window.top){
+  location.replace('https://www.ccstudio.site/about');
+}else if(links.has(path)){
+  location.replace(home+'#'+links.get(path));
+}
+</script>
+</html>
